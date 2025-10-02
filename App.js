@@ -1,20 +1,25 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import ListaPetsScreen from "./src/screens/ListaPetsScreen";
+import DetalhesPetScreen from "./src/screens/DetalhesPetScreen";
+
+const Stack = createStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="ListaPets">
+        <Stack.Screen
+          name="ListaPets"
+          component={ListaPetsScreen}
+          options={{ title: "🐾 Pets para Adoção" }}
+        />
+        <Stack.Screen
+          name="DetalhesPet"
+          component={DetalhesPetScreen}
+          options={{ title: "Detalhes do Pet" }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
